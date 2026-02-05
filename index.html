@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Отчет по курсовой работе — Скетчинг</title>
+
+  <style>
+    :root{
+      --c1:#7F5539; /* coffee */
+      --c2:#A68A64; /* latte */
+      --c3:#EDE0D4; /* milk */
+      --c4:#656D4A; /* olive */
+      --c5:#414833; /* dark olive */
+
+      --bg:#0f100e;
+      --text:#f3efe9;
+      --muted:rgba(243,239,233,0.72);
+
+      --radius:18px;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --max:1140px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(127,85,57,.55), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(101,109,74,.45), transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(65,72,51,.35), transparent 55%),
+        linear-gradient(180deg, #0b0c0a, var(--bg));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* ======= TOP NAV ======= */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(15,16,14,0.62);
+      border-bottom:1px solid rgba(237,224,212,0.10);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width: 220px;
+    }
+    .brand b{font-size:14px; letter-spacing:.2px; line-height:1.2}
+    .brand span{font-size:12px; color:var(--muted); line-height:1.2}
+
+    .tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+    .tab{
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(237,224,212,0.08);
+      border:1px solid rgba(237,224,212,0.12);
+      color: rgba(243,239,233,0.88);
+      font-size:13px;
+      line-height:1;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .tab:hover{transform:translateY(-1px); border-color: rgba(237,224,212,0.22)}
+    .tab.active{
+      background: linear-gradient(180deg, rgba(166,138,100,.28), rgba(127,85,57,.18));
+      border-color: rgba(166,138,100,.45);
+      box-shadow: 0 10px 30px rgba(127,85,57,.18);
+    }
+
+    /* ======= HERO ======= */
+    .hero{padding:34px 0 10px}
+    .hero-card{
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(180deg, rgba(237,224,212,0.10), rgba(237,224,212,0.05));
+      border:1px solid rgba(237,224,212,0.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(900px 400px at 10% 20%, rgba(127,85,57,.35), transparent 60%),
+        radial-gradient(900px 400px at 90% 40%, rgba(101,109,74,.25), transparent 60%);
+      opacity:.9; pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      padding:26px 22px 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:end;
+    }
+    @media (max-width:860px){
+      .hero-inner{grid-template-columns:1fr}
+      .brand{min-width:auto}
+      .tabs{justify-content:flex-start}
+    }
+    .hero h1{
+      margin:0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+      max-width:62ch;
+    }
+    .meta{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(237,224,212,0.14);
+      background: rgba(15,16,14,0.35);
+      font-size:13px;
+      color: rgba(243,239,233,0.88);
+      display:flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--c2);
+      box-shadow: 0 0 0 4px rgba(166,138,100,.18);
+    }
+
+    /* ======= SECTIONS ======= */
+    section{padding:22px 0; scroll-margin-top:78px}
+    .section-card{
+      border-radius: var(--radius);
+      background: rgba(237,224,212,0.06);
+      border:1px solid rgba(237,224,212,0.12);
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .section-head{
+      padding:18px 18px 14px;
+      border-bottom:1px solid rgba(237,224,212,0.10);
+      background:
+        radial-gradient(700px 220px at 10% 40%, rgba(127,85,57,.25), transparent 65%),
+        radial-gradient(700px 220px at 90% 60%, rgba(101,109,74,.18), transparent 65%);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .section-title{display:flex; flex-direction:column; gap:6px}
+    .section-title h2{margin:0; font-size:22px; letter-spacing:.2px; line-height:1.2}
+    .section-title span{color:var(--muted); font-size:13px; line-height:1.4}
+
+    .group{padding:16px 16px 18px}
+    .group + .group{
+      border-top:1px solid rgba(237,224,212,0.10);
+      background: rgba(15,16,14,0.18);
+    }
+    .group-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .group-head b{font-size:14px; letter-spacing:.2px}
+    .group-head em{font-style:normal; color:var(--muted); font-size:12px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+    @media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+    figure{
+      margin:0;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(237,224,212,0.14);
+      background: rgba(15,16,14,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      cursor:pointer;
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+      position:relative;
+    }
+    figure:hover{
+      transform: translateY(-2px);
+      border-color: rgba(166,138,100,.38);
+      background: rgba(15,16,14,0.45);
+    }
+
+    .thumb{
+      width:100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display:block;
+      filter:saturate(1.02) contrast(1.02);
+    }
+
+    figcaption{
+      padding:10px 10px 11px;
+      font-size:12px;
+      color: rgba(243,239,233,0.86);
+      border-top:1px solid rgba(237,224,212,0.10);
+      background: linear-gradient(180deg, rgba(15,16,14,0.20), rgba(15,16,14,0.55));
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    /* ======= FINAL HIGHLIGHT ======= */
+    figure.is-final{
+      border-color: rgba(166,138,100,.55);
+      background:
+        radial-gradient(600px 220px at 20% 10%, rgba(166,138,100,.22), transparent 60%),
+        radial-gradient(600px 220px at 80% 0%, rgba(127,85,57,.22), transparent 62%),
+        rgba(15,16,14,0.45);
+      box-shadow:
+        0 18px 60px rgba(0,0,0,.35),
+        0 0 0 2px rgba(166,138,100,.18) inset;
+      transform: translateY(-1px);
+    }
+    figure.is-final:hover{
+      transform: translateY(-3px);
+      border-color: rgba(166,138,100,.75);
+    }
+    figure.is-final::before{
+      content:"ИТОГ";
+      position:absolute;
+      top:10px; left:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:11px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color: rgba(243,239,233,0.92);
+      border:1px solid rgba(166,138,100,.55);
+      background: rgba(15,16,14,0.62);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ======= LIGHTBOX ======= */
+    .lb{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      padding:18px;
+    }
+    .lb.open{display:flex}
+    .lb-card{
+      width:min(1100px, 100%);
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(237,224,212,0.16);
+      background: rgba(15,16,14,0.70);
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+    }
+    .lb-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-bottom:1px solid rgba(237,224,212,0.12);
+      background: rgba(237,224,212,0.06);
+    }
+    .lb-title{
+      font-size:13px;
+      color: rgba(243,239,233,0.9);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      max-width:80%;
+    }
+    .lb-close{
+      border:1px solid rgba(237,224,212,0.18);
+      background: rgba(15,16,14,0.35);
+      color: rgba(243,239,233,0.9);
+      border-radius:999px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .lb-img{
+      width:100%;
+      max-height:78vh;
+      object-fit:contain;
+      display:block;
+      background: rgba(0,0,0,0.25);
+    }
+
+    /* ======= FOOTER ======= */
+    footer{padding:18px 0 34px}
+    .contact{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(237,224,212,0.08), rgba(237,224,212,0.05));
+      border:1px solid rgba(237,224,212,0.12);
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      padding:18px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .contact b{font-size:14px}
+    .contact p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .contact .links{display:flex; gap:10px; flex-wrap:wrap}
+    .link{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(237,224,212,0.14);
+      background: rgba(15,16,14,0.35);
+      font-size:13px;
+      color: rgba(243,239,233,0.9);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .link:hover{transform:translateY(-1px); border-color: rgba(166,138,100,.40)}
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          <b>Курсовая работа — Скетчинг</b>
+          <span>Наброски → концепты → итог</span>
+        </div>
+
+        <nav class="tabs" aria-label="Навигация по разделам">
+          <a class="tab" href="#title" data-tab="title">Титул</a>
+          <a class="tab" href="#logo" data-tab="logo">Логотип</a>
+          <a class="tab" href="#mascot" data-tab="mascot">Маскот</a>
+          <a class="tab" href="#illustration" data-tab="illustration">Иллюстрация</a>
+          <a class="tab" href="#menu" data-tab="menu">Меню</a>
+          <a class="tab" href="#final" data-tab="final">Итог</a>
+          <a class="tab" href="#contacts" data-tab="contacts">Контакты</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <header id="title" class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div>
+            <h1>Отчет по курсовой работе<br/>по скетчингу</h1>
+            <p>
+              Каждый раздел построен одинаково: <b>Наброски</b> → <b>Концепты</b>, где <b>итоговые</b>
+              добавлены прямо в концепты и выделены. Внизу есть общий блок “Итог работы”.
+            </p>
+          </div>
+
+          <div class="meta">
+            <div class="pill"><span class="dot"></span>Палитра: coffee / latte / milk / olive</div>
+            <div class="pill"><span class="dot" style="background:var(--c4)"></span>Лайтбокс: клик по фото</div>
+            <div class="pill"><span class="dot" style="background:var(--c1)"></span>Итог: выделен</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- LOGO -->
+    <section id="logo">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Логотип</h2>
+            <span>Наброски + концепты (итог: logo.png в концептах)</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Наброски</b>
+            <em>Файлы: logosketch*.jpg</em>
+          </div>
+          <div class="grid" id="grid-logo-sketch"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Концепты</b>
+            <em>Файлы: logoconcepts*.jpeg/.png + logo.png</em>
+          </div>
+          <div class="grid" id="grid-logo-concepts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASCOT -->
+    <section id="mascot">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Маскот</h2>
+            <span>Наброски + концепты (итог: mascottfinal.jpg в концептах)</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Наброски</b>
+            <em>Файл: mascotsketch.jpg</em>
+          </div>
+          <div class="grid" id="grid-mascot-sketch"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Концепты</b>
+            <em>Файлы: mascotsconcepts*.jpeg + mascottfinal.jpg</em>
+          </div>
+          <div class="grid" id="grid-mascot-concepts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ILLUSTRATION -->
+    <section id="illustration">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Иллюстрация</h2>
+            <span>Наброски + концепты (итог: illustrationfinal1/2 в концептах)</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Наброски</b>
+            <em>Файл: illustrationsketch1.jpg</em>
+          </div>
+          <div class="grid" id="grid-ill-sketch"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Концепты</b>
+            <em>Файлы: illustrationconcept1/2 + illustrationfinal1/2</em>
+          </div>
+          <div class="grid" id="grid-ill-concepts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Меню</h2>
+            <span>Наброски + концепты (итог: menufinal/menufinalupdate в концептах)</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Наброски</b>
+            <em>Файл: menusketches.jpg</em>
+          </div>
+          <div class="grid" id="grid-menu-sketch"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Концепты</b>
+            <em>Файлы: menuconcepts1/2 + menufinal + menufinalupdate</em>
+          </div>
+          <div class="grid" id="grid-menu-concepts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL BLOCK (отдельно) -->
+    <section id="final">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title">
+            <h2>Итог работы</h2>
+            <span>Собраны все финальные файлы в одном месте</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <b>Финальные материалы</b>
+            <em>logo.png + все *final*</em>
+          </div>
+          <div class="grid" id="grid-final"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <b>Шостка Георгий</b>
+          <p>
+            03.02.2026<br/>
+            tg: @ilovethentheyrun<br/>
+            mail: emelinalina73@gmail.com
+          </p>
+        </div>
+
+        <div class="links">
+          <a class="link" href="https://t.me/ilovethentheyrun" target="_blank" rel="noopener">Telegram</a>
+          <a class="link" href="mailto:emelinalina73@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="lb-card">
+      <div class="lb-top">
+        <div class="lb-title" id="lbTitle">image</div>
+        <button class="lb-close" id="lbClose" type="button">Закрыть ✕</button>
+      </div>
+      <img class="lb-img" id="lbImg" alt="Просмотр"/>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // ФАЙЛЫ (по твоему списку)
+    // =========================
+    const FILES = {
+      logo: {
+        sketches: [
+          "logosketch1.jpg",
+          "logosketch2.jpg",
+          "logosketch3.jpg",
+          "logosketch4.jpg",
+          "logosketch5.jpg",
+          "logosketch6.jpg",
+          "logosketch7.jpg",
+          "logosketch8.jpg",
+          "logosketch9.jpg",
+        ],
+        concepts: [
+          "logoconcepts1.jpeg",
+          "logoconcepts2.jpeg",
+          "logoconcepts3.jpeg",
+          "logoconcepts4.jpeg",
+          "logoconcepts5.png",
+          "logoconcepts6.jpeg",
+          "logoconcepts7.jpeg",
+          "logo.png"
+        ],
+        finals: ["logo.png"]
+      },
+
+      mascot: {
+        sketches: [
+          "mascotsketch.jpg"
+        ],
+        concepts: [
+          "mascotsconcepts1.jpeg",
+          "mascotsconcepts2.jpeg",
+          "mascottfinal.jpg"
+        ],
+        finals: ["mascottfinal.jpg"]
+      },
+
+      illustration: {
+        sketches: [
+          "illustrationsketch1.jpg"
+        ],
+        concepts: [
+          "illustrationconcept1.jpeg",
+          "illustrationconcept2.jpeg",
+          "illustrationfinal1.jpeg",
+          "illustrationfinal2.jpeg"
+        ],
+        finals: ["illustrationfinal1.jpeg","illustrationfinal2.jpeg"]
+      },
+
+      menu: {
+        sketches: [
+          "menusketches.jpg"
+        ],
+        concepts: [
+          "menuconcepts1.jpeg",
+          "menuconcepts2.jpeg",
+          "menufinal.jpeg",
+          "menufinalupdate.png"
+        ],
+        finals: ["menufinal.jpeg","menufinalupdate.png"]
+      },
+
+      finalBlock: [
+        "logo.png",
+        "mascottfinal.jpg",
+        "illustrationfinal1.jpeg",
+        "illustrationfinal2.jpeg",
+        "menufinal.jpeg",
+        "menufinalupdate.png"
+      ]
+    };
+
+    // =========================
+    // РЕНДЕР
+    // =========================
+    function addFigure(gridEl, src, finalsList){
+      const fig = document.createElement("figure");
+      fig.dataset.src = src;
+
+      if(finalsList && finalsList.includes(src)){
+        fig.classList.add("is-final");
+      }
+
+      const img = document.createElement("img");
+      img.className = "thumb";
+      img.loading = "lazy";
+      img.alt = src;
+      img.src = src;
+
+      img.onerror = () => fig.remove();
+
+      const cap = document.createElement("figcaption");
+      cap.textContent = src;
+
+      fig.appendChild(img);
+      fig.appendChild(cap);
+
+      fig.addEventListener("click", () => openLightbox(src));
+      gridEl.appendChild(fig);
+    }
+
+    function renderGrid(gridId, list, finalsList){
+      const grid = document.getElementById(gridId);
+      list.forEach(src => addFigure(grid, src, finalsList));
+    }
+
+    // LOGO
+    renderGrid("grid-logo-sketch", FILES.logo.sketches, null);
+    renderGrid("grid-logo-concepts", FILES.logo.concepts, FILES.logo.finals);
+
+    // MASCOT
+    renderGrid("grid-mascot-sketch", FILES.mascot.sketches, null);
+    renderGrid("grid-mascot-concepts", FILES.mascot.concepts, FILES.mascot.finals);
+
+    // ILLUSTRATION
+    renderGrid("grid-ill-sketch", FILES.illustration.sketches, null);
+    renderGrid("grid-ill-concepts", FILES.illustration.concepts, FILES.illustration.finals);
+
+    // MENU
+    renderGrid("grid-menu-sketch", FILES.menu.sketches, null);
+    renderGrid("grid-menu-concepts", FILES.menu.concepts, FILES.menu.finals);
+
+    // FINAL BLOCK (отдельно)
+    renderGrid("grid-final", FILES.finalBlock, FILES.finalBlock);
+
+    // =========================
+    // ЛАЙТБОКС
+    // =========================
+    const lb = document.getElementById("lb");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbClose = document.getElementById("lbClose");
+
+    function openLightbox(src){
+      lbImg.src = src;
+      lbTitle.textContent = src;
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox(){
+      lb.classList.remove("open");
+      lbImg.src = "";
+      document.body.style.overflow = "";
+    }
+    lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => { if(e.target === lb) closeLightbox(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") closeLightbox(); });
+
+    // =========================
+    // ПЛАВНЫЙ СКРОЛЛ + АКТИВНЫЙ ТАБ
+    // =========================
+    document.querySelectorAll('.tab').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if(!href || !href.startsWith("#")) return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if(target){
+          target.scrollIntoView({behavior:"smooth", block:"start"});
+          history.replaceState(null, "", href);
+        }
+      });
+    });
+
+    const sections = ["title","logo","mascot","illustration","menu","final","contacts"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(en => en.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if(!visible) return;
+      const id = visible.target.id;
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === id));
+    }, { root: null, threshold: [0.25, 0.5, 0.75] });
+
+    sections.forEach(s => obs.observe(s));
+
+    (function initActive(){
+      const hash = (location.hash || "#title").replace("#","");
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === hash));
+    })();
+  </script>
+
+</body>
+</html>
